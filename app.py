@@ -24,5 +24,16 @@ def greet(name):
     return jsonify({"message": f"Hello, {name}! Welcome to our Flask API."})
 
 
+@app.route("/api/data")
+def get_data():
+    """Returns a sample JSON payload, simulating a REST API data response."""
+    return jsonify({
+        "app": "Flask Versioning Demo",
+        "version": "2.0",
+        "status": "ok",
+        "features": ["home", "about", "greet", "data", "items"]
+    })
+
+
 if __name__ == "__main__":
     app.run(debug=True)
