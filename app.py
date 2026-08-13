@@ -18,5 +18,11 @@ def about():
     )
 
 
+@app.route("/api/greet/<name>")
+def greet(name):
+    """Dynamic route - returns a personalized greeting."""
+    return jsonify({"message": f"Hello, {name}! Welcome to our Flask API."})
+
+
 if __name__ == "__main__":
     app.run(debug=True)
